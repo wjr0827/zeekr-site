@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN" data-type="product">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f6f4"><meta name="description" content="环绕极氪展厅，走近九款实车模型，独立开合车门。">
+  <meta name="page-type" content="product"><meta name="site-kind" content="tech">
+  <title>极氪展厅</title><link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./interior.css">
+</head>
+<body>
+  <main id="gallery" aria-label="极氪展厅">
+    <div id="scene"></div>
+    <header class="masthead">
+      <h1><span lang="en" class="wordmark">ZEEKR</span>展厅</h1>
+        <button id="home" type="button" aria-label="返回全景" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 14-4-4 4-4M5 10h9a5 5 0 0 1 0 10"/></svg></button>
+    </header>
+    <p id="vehicle-name" aria-live="polite" hidden></p>
+    <div id="notice" role="status" aria-live="polite"><span id="notice-text">载入展厅</span><button id="retry" type="button" hidden>重试</button></div>
+    <button id="motion" type="button" aria-label="暂停观众" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M9 6v12m6-12v12"/><path class="play" d="m9 6 9 6-9 6Z"/></svg></button>
+    <nav id="keyboard-nav" class="keyboard-nav" aria-label="展厅导航"><span id="seat-nav"></span><a id="zeekr-x-link" href="https://www.zeekrlife.com/zeekrx" target="_blank" rel="noopener noreferrer">打开极氪 X 官网</a></nav>
+    <dialog id="film-player" aria-labelledby="film-title">
+      <header><h2 id="film-title"></h2><button type="button" aria-label="关闭播放器"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg></button></header>
+      <div class="film-screen"></div>
+    </dialog>
+    <dialog id="conversation" aria-labelledby="speaker-name">
+      <header><h2 id="speaker-name"></h2><button id="end-chat" type="button" aria-label="结束对话"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+      <div id="chat-log" role="log" aria-live="polite" aria-label="对话记录"></div>
+      <div id="chat-options" aria-label="可以接着聊"></div>
+      <form id="chat-form"><input id="chat-input" type="text" aria-label="你的消息" maxlength="240" autocomplete="off" enterkeyhint="send"><button id="chat-send" type="submit" aria-label="发送" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></form>
+    </dialog>
+    <dialog id="tech-card" aria-labelledby="tech-title" aria-describedby="tech-configuration">
+      <header><h2 id="tech-title"></h2><button id="tech-close" type="button" aria-label="关闭技术指标"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg></button></header>
+      <p id="tech-configuration"></p>
+      <dl id="tech-specs"></dl>
+      <p id="tech-note" hidden></p>
+      <footer id="tech-sources" aria-label="官方资料"></footer>
+    </dialog>
+  </main>
+  <script>window.zeekrInteriorFailure=function(message){
+      var notice=document.getElementById('notice'), retry=document.getElementById('retry');
+      notice.hidden=false;document.getElementById('notice-text').textContent=message;
+      retry.hidden=false;retry.onclick=function(){location.reload()};
+      window.parent.postMessage({type:'zeekr-interior-error',message:message},'*');
+    };</script><script src="./interior.js" onerror="window.zeekrInteriorFailure('室内程序未能载入，请检查展厅室内文件夹是否完整。')"></script>
+</body>
+</html>

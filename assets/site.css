@@ -1,0 +1,150 @@
+/* Zeekr showroom: shared styles for the city, pavilion and interior routes. */
+
+/* tokens */
+:root {
+  color-scheme: light;
+  --paper: #f6f6f4;
+  --ink: #1c1e1c;
+  --quiet: #5e625c;
+  --track: #ebebe7;
+  --hover: #e6e7e2;
+  --accent: #2f5d46;
+  --tint: #e1ebe5;
+  --gutter: clamp(16px, 3vw, 48px);
+  --radius: 20px;
+  --line: rgba(28, 30, 28, .08);
+  --lift: 0 1px 2px rgba(28, 30, 28, .06), 0 18px 44px -14px rgba(28, 30, 28, .28);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  font-family: Inter, 'SF Pro Text', 'PingFang SC', 'Microsoft YaHei UI', 'Segoe UI', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* base */
+* { box-sizing: border-box }
+html, body { margin: 0; min-width: 280px }
+body { min-height: 100svh }
+h1 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2 }
+a { color: inherit; text-decoration: none }
+button { appearance: none; font: inherit; color: inherit; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent }
+button:disabled { cursor: default; opacity: .4 }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+[hidden] { display: none !important }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0 }
+.skip { position: fixed; left: 12px; top: -80px; z-index: 60; padding: 10px 16px; border-radius: 8px; background: var(--paper); color: var(--ink) }
+.skip:focus { top: 12px }
+.icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+
+/* shell */
+.shell { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; width: 100%; max-width: 2300px; height: 100svh; height: 100dvh; margin: 0 auto; padding: 0 var(--gutter) 12px; background: var(--paper) }
+.shell:fullscreen, .shell.full-window { max-width: none }
+.shell.full-window { position: fixed; inset: 0; z-index: 50 }
+.masthead { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px }
+.header-tools { display: flex; align-items: center; gap: 4px }
+
+/* controls */
+.btn, .icon-btn, .seg button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 10px; font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; transition: background .15s var(--ease), color .15s var(--ease), transform .15s var(--ease) }
+.icon-btn { width: 40px; padding: 0 }
+.btn:hover:not(:disabled), .icon-btn:hover:not(:disabled) { background: var(--hover) }
+.btn:active:not(:disabled), .icon-btn:active:not(:disabled) { transform: scale(.97) }
+.btn[aria-pressed='true'], .btn[aria-pressed='true']:hover:not(:disabled) { background: var(--tint); color: var(--accent) }
+.btn.primary { background: linear-gradient(180deg, #2c2f2c, #141614); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 6px 18px -6px rgba(28, 30, 28, .5) }
+.btn.primary:hover:not(:disabled) { background: linear-gradient(180deg, #363a36, #0c0d0c) }
+.back-link { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding-right: 8px; font-size: 14px; font-weight: 500; color: var(--quiet); transition: color .15s var(--ease) }
+.back-link:hover { color: var(--ink) }
+
+/* stages */
+.stage, .city-stage { position: relative; isolation: isolate; min-height: 220px; overflow: hidden; border-radius: var(--radius); touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab }
+.stage { background: linear-gradient(90deg, #424e63, #43495c 12.5%, #60565c 25%, #8e7468 37.5%, #706160 50%, #5c565d 62.5%, #59555f 75%, #465066 87.5%, #455168) bottom / 100% 50% no-repeat, linear-gradient(90deg, #a9b1c7, #a7adc2 12.5%, #a5afc7 25%, #a5afc7 37.5%, #a3b0c7 50%, #a4adc8 62.5%, #a6b0c8 75%, #aab3cc 87.5%, #abb5cb) top / 100% 50% no-repeat }
+.city-stage { background: #ccc8c5 }
+.stage, .city-stage { box-shadow: var(--lift), inset 0 0 0 1px rgba(255, 255, 255, .06) }
+.stage.dragging, .city-stage.dragging { cursor: grabbing }
+.stage.over-door:not(.dragging), .city-stage.over-pavilion { cursor: pointer }
+.city-stage.pan-tool { cursor: move }
+#city-poster, #poster, #render-water { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; -webkit-user-drag: none }
+#city-poster { transform-origin: center }
+#poster, #render-water { z-index: 1 }
+#render-water { z-index: 2 }
+.status { position: absolute; z-index: 4; top: 12px; left: 12px; max-width: calc(100% - 24px); padding: 7px 12px; border-radius: 999px; background: rgba(28, 30, 28, .72); color: #fff; font-size: 13px; line-height: 1.3; pointer-events: none }
+.status:empty { display: none }
+
+/* toolbar */
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 12px }
+.seg { display: flex; gap: 2px; min-width: 0; padding: 3px; overflow-x: auto; border-radius: 14px; background: rgba(235, 235, 231, .72); backdrop-filter: blur(12px) saturate(1.4); -webkit-backdrop-filter: blur(12px) saturate(1.4); box-shadow: inset 0 0 0 1px var(--line); scrollbar-width: none }
+.seg::-webkit-scrollbar { display: none }
+.seg button { flex: none; min-height: 34px; padding: 0 14px; border-radius: 10px; color: var(--quiet) }
+.seg button:hover:not(:disabled) { color: var(--ink) }
+.seg button[aria-pressed='true'] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 4px 12px -4px rgba(0, 0, 0, .18) }
+.tools { display: flex; flex: none; align-items: center; gap: 4px }
+
+/* focus rings stay inside scrollable surfaces */
+.seg button:focus-visible, .stage:focus-visible, .city-stage:focus-visible { outline-offset: -3px }
+
+/* header identity */
+.identity { display: flex; align-items: center; gap: 14px; min-width: 0 }
+.identity h1 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+#city .masthead { justify-content: flex-end }
+#interior .identity h1, #city-heading { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0) }
+
+/* interior */
+.interior-shell { grid-template-rows: auto minmax(0, 1fr) }
+.interior-stage { position: relative; isolation: isolate; min-height: 0; overflow: hidden; border-radius: var(--radius); background: #242826 }
+#interior-frame, .threshold, .threshold img, .threshold video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0 }
+.threshold { z-index: 1; background: #242826; transition: opacity .55s cubic-bezier(.4, 0, .2, 1); will-change: opacity; pointer-events: none }
+.threshold img, .threshold video { object-fit: contain; pointer-events: none }
+.threshold.revealed { opacity: 0 }
+.entry-state { position: absolute; z-index: 2; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; width: max-content; max-width: calc(100% - 28px); min-height: 36px; padding: 6px 14px; border-radius: 999px; background: rgba(28, 30, 28, .78); color: #fff; font-size: 13px; line-height: 1.5 }
+.entry-state button { min-height: 32px; color: #fff; text-decoration: underline; text-underline-offset: 3px }
+
+/* motion: one soft fade when the route changes */
+@media (prefers-reduced-motion: no-preference) {
+  .shell { animation: route-in .3s var(--ease) both }
+  @keyframes route-in { from { opacity: 0 } to { opacity: 1 } }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important } }
+
+/* responsive */
+@media (max-width: 860px) {
+  .toolbar { flex-wrap: wrap; gap: 8px }
+  .seg { flex: 1 1 100% }
+  .tools { flex: 1 1 100%; overflow-x: auto; scrollbar-width: none }
+}
+@media (max-width: 620px) {
+  :root { --radius: 12px }
+  .shell { padding: 0 12px 10px }
+  .masthead { min-height: 52px }
+  .btn, .icon-btn { min-height: 44px }
+  .icon-btn { width: 44px }
+  .seg button { min-height: 38px }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 6/5) {
+  .masthead { min-height: 44px }
+  .shell { padding-bottom: 8px }
+  .toolbar { flex-wrap: nowrap; padding-top: 8px }
+  .seg { flex: 0 1 auto }
+  .tools { flex: none; overflow: visible }
+}
+
+/* route changes: a slow push-in cross-fade where the browser supports view transitions */
+@supports (view-transition-name: none) {
+  .shell { animation: none }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (view-transition-name: none) {
+    ::view-transition-old(root) { animation: none; mix-blend-mode: normal }
+    ::view-transition-new(root) { animation: vt-in .5s cubic-bezier(.3, 0, .2, 1) both; mix-blend-mode: normal }
+    @keyframes vt-in { from { opacity: 0 } }
+  }
+}
+
+/* light breathes slowly: the beams drift a few pixels so the scene feels lit, not printed */
+@media (prefers-reduced-motion: no-preference) {
+  .stage::after, .city-stage::after { background-size: 120% 100%, 120% 100%, 100% 100%; animation: beam-drift 14s ease-in-out infinite alternate }
+  @keyframes beam-drift { from { background-position: 0 0, 0 0, 0 0 } to { background-position: -6% 0, -6% 0, 0 0 } }
+}
+
+/* outdoor light: a golden-hour grade, soft beams and a vignette over the pre-rendered views */
+.stage::before, .stage::after, .city-stage::before, .city-stage::after { content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: var(--light, 1) }
+.stage::before, .city-stage::before { background: radial-gradient(120% 90% at 12% 0%, rgba(255, 170, 88, .6), rgba(255, 170, 88, 0) 58%), linear-gradient(180deg, rgba(64, 86, 140, .34), rgba(64, 86, 140, 0) 42%), linear-gradient(0deg, rgba(26, 20, 30, .42), rgba(26, 20, 30, 0) 36%); mix-blend-mode: soft-light }
+.stage::after, .city-stage::after { background: radial-gradient(60% 40% at 50% 108%, rgba(255, 196, 128, .22), rgba(255, 196, 128, 0) 70%), linear-gradient(113deg, rgba(255, 224, 176, 0) 14%, rgba(255, 224, 176, .13) 22%, rgba(255, 224, 176, 0) 30%, rgba(255, 224, 176, .08) 40%, rgba(255, 224, 176, 0) 47%, rgba(255, 224, 176, .06) 58%, rgba(255, 224, 176, 0) 64%), radial-gradient(80% 70% at 50% 46%, rgba(6, 8, 14, 0) 56%, rgba(6, 8, 14, .5) 100%) }

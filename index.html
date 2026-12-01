@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN" data-type="product" data-route="city">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f6f4">
+<meta name="page-type" content="product">
+<meta name="site-kind" content="other">
+<meta name="description" content="从微缩城市进入水庭展厅，环绕观察建筑、庭院水流和七个固定机位。">
+<title>水庭展厅</title>
+<link rel="stylesheet" href="./assets/site.css">
+</head>
+<body>
+<a id="skip" href="#city-enter" class="skip">跳至展厅入口</a>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+  <symbol id="ico-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="ico-collapse" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
+  <symbol id="ico-city-back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M5 12h14"/></symbol>
+  <symbol id="ico-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="ico-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="ico-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 2.63 6.36M3 4v8h8"/></symbol>
+</svg>
+<main class="shell" id="city" aria-labelledby="city-heading">
+  <header class="masthead">
+    <h1 id="city-heading">微缩大城</h1>
+    <a href="#pavilion" class="btn primary" id="city-enter">进入水庭展厅</a>
+  </header>
+  <div id="city-stage" class="city-stage" tabindex="0" role="region" aria-label="城市渲染视图，左右方向键环绕，加减键缩放，Enter 进入展厅">
+    <img id="city-poster" src="./assets/scene/city-poster-e81d3a2fca3880c8.webp" alt="城市轴测渲染图" draggable="false" fetchpriority="high">
+  </div>
+  <section class="toolbar" aria-label="城市视角和镜头控制">
+    <nav id="city-presets" class="seg" aria-label="城市固定视角">
+      <button type="button" data-city-view="axon" aria-pressed="true">轴测</button>
+      <button type="button" data-city-view="front" aria-pressed="false">正面</button>
+      <button type="button" data-city-view="rear" aria-pressed="false">背面</button>
+      <button type="button" data-city-view="left" aria-pressed="false">左侧</button>
+      <button type="button" data-city-view="right" aria-pressed="false">右侧</button>
+      <button type="button" data-city-view="top" aria-pressed="false">俯视</button>
+    </nav>
+    <div class="tools" role="group" aria-label="城市镜头">
+      <button id="city-pan" type="button" class="btn" aria-pressed="false">平移</button>
+      <button id="city-motion" type="button" class="btn" aria-pressed="true">动态</button>
+      <button id="city-zoom-in" type="button" class="icon-btn" aria-label="放大城市"><svg class="icon" aria-hidden="true"><use href="#ico-plus"/></svg></button>
+      <button id="city-zoom-out" type="button" class="icon-btn" aria-label="缩小城市"><svg class="icon" aria-hidden="true"><use href="#ico-minus"/></svg></button>
+      <button id="city-reset" type="button" class="icon-btn" aria-label="复位城市镜头"><svg class="icon" aria-hidden="true"><use href="#ico-reset"/></svg></button>
+    </div>
+  </section>
+</main>
+<main class="shell" id="viewer" hidden>
+  <header class="masthead">
+    <div class="identity">
+      <a href="#city" id="back-city" class="back-link"><svg class="icon" aria-hidden="true"><use href="#ico-city-back"/></svg>城市</a>
+      <h1 id="pavilion-heading" tabindex="-1">水庭展厅</h1>
+    </div>
+    <div class="header-tools">
+      <button type="button" id="door-enter" class="btn primary">进入展厅</button>
+      <button type="button" id="full" class="icon-btn" aria-label="全屏查看" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#ico-expand"/></svg></button>
+    </div>
+  </header>
+  <div id="stage" class="stage" data-mode="render" role="region" tabindex="0" aria-label="水庭展厅全视角。左右拖动环绕，上下拖动升降，点击入口玻璃门进入室内。" aria-describedby="spin-angle">
+    <img id="poster" src="./assets/scene/poster-f2d8e9d067cb8746.webp" alt="水庭展厅的建筑渲染图" draggable="false">
+    <canvas id="render-water" aria-hidden="true"></canvas>
+    <div id="status" class="status" role="status" aria-live="polite">正在打开建筑视图…</div>
+  </div>
+  <section class="toolbar" aria-label="观察视角和镜头控制">
+    <nav class="seg" id="camera-nav" tabindex="-1" aria-label="选择观察视角">
+      <button id="spin" type="button" data-view="spin" aria-pressed="true" disabled>环绕</button>
+      <button type="button" data-view="overview" aria-pressed="false" disabled>总览</button>
+      <button type="button" data-view="front" aria-pressed="false" disabled>正立面</button>
+      <button type="button" data-view="rear" aria-pressed="false" disabled>背立面</button>
+      <button type="button" data-view="left" aria-pressed="false" disabled>左立面</button>
+      <button type="button" data-view="right" aria-pressed="false" disabled>右立面</button>
+      <button type="button" data-view="roof" aria-pressed="false" disabled>屋顶</button>
+      <button type="button" data-view="entrance" aria-pressed="false" disabled>入口</button>
+    </nav>
+    <div class="tools" role="group" aria-label="展厅镜头">
+      <span id="spin-angle" class="visually-hidden"></span>
+      <button id="spin-down" type="button" class="icon-btn" aria-label="降低观察视角"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <button id="spin-up" type="button" class="icon-btn" aria-label="升高至屋顶俯视"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+      <button id="spin-auto" type="button" class="btn" aria-pressed="false" disabled>自动环绕</button>
+      <button id="water" type="button" class="btn" aria-pressed="true" disabled>水流</button>
+    </div>
+  </section>
+</main>
+<main class="shell interior-shell" id="interior" hidden>
+  <header class="masthead"><div class="identity"><a id="exit-interior" class="back-link" href="#pavilion"><svg class="icon" aria-hidden="true"><use href="#ico-city-back"/></svg>展厅</a><h1>展厅室内</h1></div></header>
+  <div class="interior-stage" id="interior-stage">
+    <div id="threshold" class="threshold"><img id="door-poster" alt="展厅入口"><video id="door-film" muted playsinline preload="none" hidden aria-label="玻璃门缓缓开启，镜头穿过入口"></video></div>
+    <div id="entry-state" class="entry-state" hidden><span id="entry-message" role="status" aria-live="polite"></span><button id="entry-retry" type="button" hidden>重新载入</button></div>
+  </div>
+</main>
+<script>
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const stage=byId('stage'), viewer=byId('viewer'), status=byId('status');
+  const cameras=Array.from(document.querySelectorAll('button[data-view]'));
+  const water=byId('water'), full=byId('full');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let waterEnabled=!reduced.matches, ready=false, waterSupported=true;
+  const pressed=(control,active)=>control.setAttribute('aria-pressed',String(active));
+  const invoke=(method,...args)=>window.pavilion?.[method]?.(...args);
+  function syncView(view) {cameras.forEach(b=>pressed(b,b.dataset.view===view));}
+  function choose(button) {
+    if(button.disabled)return;
+    syncView(button.dataset.view);
+    invoke('view',button.dataset.view);
+  }
+  function updateWater(enabled) {
+    waterEnabled=!!enabled;
+    syncWater();
+    invoke('water',waterEnabled);
+  }
+  function syncWater() {
+    water.disabled=!ready || !waterSupported;
+    pressed(water,waterSupported && waterEnabled);
+    if(waterSupported)water.removeAttribute('title');else water.title='当前设备使用静态水面';
+  }
+  window.addEventListener('pavilion-water-support',event=>{
+    waterSupported=!!event.detail?.supported;
+    syncWater();
+  });
+  window.addEventListener('pavilion-ready',()=>{
+    ready=true;
+    cameras.forEach(b=>{b.disabled=false});
+    syncWater();
+    if(status.textContent==='正在打开建筑视图…')status.textContent='';
+    invoke('water',waterEnabled);
+  });
+  window.addEventListener('pavilion-view',event=>syncView(event.detail?.view));
+  window.addEventListener('pavilion-error',()=>{status.textContent='部分视图暂时无法显示';});
+  cameras.forEach(b=>b.addEventListener('click',()=>choose(b)));
+  byId('camera-nav').addEventListener('keydown',event=>{
+    const index=cameras.indexOf(document.activeElement);
+    if(index<0 || cameras[index].disabled)return;
+    const moves={ArrowLeft:(index+cameras.length-1)%cameras.length,ArrowRight:(index+1)%cameras.length,Home:0,End:cameras.length-1};
+    if(!(event.key in moves))return;
+    event.preventDefault();
+    const next=cameras[moves[event.key]]; next.focus(); choose(next);
+  });
+  water.addEventListener('click',()=>updateWater(!waterEnabled));
+  function syncFull() {
+    const expanded = !!document.fullscreenElement || viewer.classList.contains('full-window');
+    pressed(full, expanded);
+    full.title = expanded ? '退出全屏' : '全屏查看';
+    full.setAttribute('aria-label', full.title);
+    full.querySelector('use').setAttribute('href', expanded ? '#ico-collapse' : '#ico-expand');
+    requestAnimationFrame(() => invoke('resize'));
+  }
+  full.addEventListener('click', async () => {
+    if (viewer.classList.contains('full-window')) { viewer.classList.remove('full-window'); syncFull(); return; }
+    if (document.fullscreenElement) { await document.exitFullscreen(); return; }
+    if (viewer.requestFullscreen && document.fullscreenEnabled) {
+      try { await viewer.requestFullscreen(); return; } catch (_) { /* use viewport expansion */ }
+    }
+    viewer.classList.add('full-window');
+    syncFull();
+  });
+  document.addEventListener('fullscreenchange', syncFull);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && viewer.classList.contains('full-window')) {viewer.classList.remove('full-window'); syncFull()}
+  });
+  reduced.addEventListener('change', event => {
+    if (event.matches) updateWater(false);
+  });
+  if ('ResizeObserver' in window) new ResizeObserver(() => requestAnimationFrame(() => invoke('resize'))).observe(stage);
+  syncWater();
+})();
+</script>
+<script>(() => {
+    'use strict';
+    const html=document.documentElement;
+    const city=document.getElementById('city');
+    const viewer=document.getElementById('viewer');
+    const enter=document.getElementById('city-enter');
+    const back=document.getElementById('back-city');
+    const interior=document.getElementById('interior');
+    const exit=document.getElementById('exit-interior');
+    const skip=document.getElementById('skip');
+    const pavilionTitle=document.getElementById('pavilion-heading');
+    let current, returnFocus=enter;
+
+    function renderRoute(moveFocus=true) {
+        const next=['#pavilion','#interior'].includes(location.hash) ? location.hash.slice(1) : 'city';
+        if(next===current) return;
+        if(moveFocus && current!==undefined && next!=='interior' && current!=='interior' && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const t=document.startViewTransition(()=>paintRoute(moveFocus));
+            t.ready.catch(()=>{}); t.finished.catch(()=>{});
+            return;
+        }
+        paintRoute(moveFocus);
+    }
+    function paintRoute(moveFocus=true) {
+        const route=['#pavilion','#interior'].includes(location.hash) ? location.hash.slice(1) : 'city';
+        if(route===current) return;
+        const previous=current;
+        current=route;
+        const active=route==='pavilion';
+        html.dataset.route=route;
+        city.hidden=route!=='city';
+        viewer.hidden=!active;
+        interior.hidden=route!=='interior';
+        skip.href=route==='interior'?'#exit-interior':active?'#camera-nav':'#city-enter';
+        skip.textContent=route==='interior'?'跳至返回展厅外':active?'跳至观察视角':'跳至展厅入口';
+        document.title=route==='interior'?'展厅室内':active?'水庭展厅':'微缩大城';
+        if(!active && document.fullscreenElement===viewer) document.exitFullscreen().catch(()=>{});
+        if(!active && viewer.classList.contains('full-window')) document.getElementById('full').click();
+        if(moveFocus) (route==='interior'?exit:active?(previous==='interior'?document.getElementById('door-enter'):pavilionTitle):returnFocus).focus({preventScroll:true});
+        window.scrollTo(0,0);
+        window.dispatchEvent(new CustomEvent('pavilion-route',{detail:{route,active}}));
+    }
+    function navigate(route, returning=false) {
+        if(route===current)return;
+        if(returning && history.state?.pavilionFrom===route) { history.back(); return; }
+        const path='#'+route;
+        if(returning) history.replaceState(null,'',path);
+        else history.pushState({pavilionFrom:current},'',path);
+        renderRoute();
+    }
+    function linkTo(event,route,returning=false) {
+        if(event.defaultPrevented||event.button>0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+        event.preventDefault();
+        if(route==='pavilion' && current==='city')returnFocus=event.currentTarget;
+        navigate(route,returning);
+    }
+    enter.addEventListener('click',event=>linkTo(event,'pavilion'));
+    back.addEventListener('click',event=>linkTo(event,'city',true));
+    exit.addEventListener('click',event=>linkTo(event,'pavilion',true));
+    window.addEventListener('pavilion-enter-interior',()=>{if(current==='pavilion')navigate('interior');});
+    // The skip link moves keyboard focus within the current route without
+    // replacing the deep link used by Back, Forward, or a page reload.
+    skip.addEventListener('click',event=>{
+        event.preventDefault();
+        document.querySelector(skip.getAttribute('href')).focus();
+    });
+    window.addEventListener('hashchange',()=>renderRoute());
+    window.addEventListener('pageshow',()=>renderRoute(false));
+    renderRoute(false);
+})();
+</script>
+<script type="application/json" id="city-render-data"></script><script type="application/json" id="city-perimeter-data"></script><script type="application/json" id="views-data"></script><script type="application/json" id="spin-data"></script><script type="application/json" id="elevation-data"></script><script type="application/json" id="entry-data"></script><script>for(const id of ["city-poster","poster"]){const p=document.getElementById(id);p.setAttribute("src",p.src);}</script><script defer src="./assets/scene/city-render-data-01-57475b71792aa674.js"></script><script defer src="./assets/scene/city-render-data-02-0540b9fce56676cf.js"></script><script defer src="./assets/scene/city-render-data-03-1625499c4d9250de.js"></script><script defer src="./assets/scene/city-perimeter-data-01-447e22ba7d65988f.js"></script><script defer src="./assets/scene/views-data-01-778adb573733f785.js"></script><script defer src="./assets/scene/spin-data-01-20ff31766583a20d.js"></script><script defer src="./assets/scene/spin-data-02-fb711db935cf0230.js"></script><script defer src="./assets/scene/elevation-data-01-d0008c13e322daad.js"></script><script defer src="./assets/scene/elevation-data-02-934668b9e6bede4f.js"></script><script defer src="./assets/scene/elevation-data-03-df249daeb6589c69.js"></script><script defer src="./assets/scene/entry-data-01-88823599ff4f154d.js"></script><script defer src="./assets/scene/viewer-ae72cab16de5db87.js"></script>
+</body>
+</html>
